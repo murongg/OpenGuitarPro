@@ -1,0 +1,39 @@
+[package]
+name = "open-guitar-pro"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+iced = { version = "0.14", features = ["advanced", "canvas", "tokio"] }
+cecilia-core = "=0.51.0"
+cecilia-convert = "=0.51.0"
+cecilia-formats = "=0.51.0"
+cecilia-engrave = "=0.51.0"
+cecilia-audio = "=0.51.0"
+rfd = "0.15"
+kurbo = "0.11"
+roxmltree = "0.20"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+serde = { version = "1", features = ["derive"] }
+blake3 = "1"
+dirs = "6"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+tempfile = "3"
+
+[profile.dev]
+debug = 0
+
+[dev-dependencies]
+iced_runtime = "0.14"
+png = "0.18"
+
+[patch.crates-io]
+cecilia-formats = { path = "vendor/cecilia-formats" }
+cecilia-core = { path = "vendor/cecilia-core" }
+cecilia-audio = { path = "vendor/cecilia-audio" }
+cecilia-engrave = { path = "vendor/cecilia-engrave" }
+
+[build-dependencies]
+cc = "1"

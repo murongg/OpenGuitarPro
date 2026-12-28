@@ -1,0 +1,9 @@
+/target
+/dist
+
+.DS_Store
+/output/
+/notes/
+/.worktree/
+/docs/plans/
+/docs/specs/
